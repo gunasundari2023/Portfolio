@@ -1,0 +1,25 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  // Set base to your GitHub repo name for GitHub Pages deployment
+  // Change 'Portfolio' to your actual repo name
+  base: '/Portfolio/',
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom')) return 'vendor'
+            if (id.includes('framer-motion')) return 'animations'
+            if (id.includes('react-icons')) return 'icons'
+          }
+        },
+      },
+    },
+  },
+})
